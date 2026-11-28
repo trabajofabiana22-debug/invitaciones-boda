@@ -202,11 +202,16 @@ body.invitado #editar{display:none!important}
 #aviso{position:fixed;z-index:70;left:50%;bottom:90px;translate:-50% 20px;opacity:0;background:#2b2418;color:#fff;padding:10px 18px;border-radius:99px;font-family:var(--sans);font-size:14px;transition:.3s;pointer-events:none}
 #aviso.ver{opacity:1;translate:-50% 0}
 /* ---------- MUESTRA: solo para mirar ---------- */
-#editar,#hoja{display:none!important}
+/* se puede probar el editor (diseños y textos), pero no compartir ni subir fotos o canciones */
+.acciones.compartir,#ayuda-wa{display:none!important}
+#campos label:has(input[type=file]){display:none!important}
+#hoja{z-index:83}
+#editar{z-index:82}
+body.cerrado #editar{display:none!important}
 #musica{bottom:max(46px,calc(30px + env(safe-area-inset-bottom)))}
 #marca{position:fixed;inset:-40vmax;z-index:80;pointer-events:none;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:9vmax 6vmax;rotate:-30deg}
 #marca span{font-family:var(--sans);font-weight:400;font-size:8vmin;letter-spacing:.35em;color:rgba(25,25,25,.42);text-shadow:0 0 3px rgba(255,255,255,.55);white-space:nowrap}
-#comprar{position:fixed;z-index:82;left:max(16px,calc(50vw - 224px));bottom:max(46px,calc(30px + env(safe-area-inset-bottom)));height:48px;padding:0 20px;border-radius:99px;
+#comprar{position:fixed;z-index:82;left:50%;translate:-50% 0;top:max(12px,env(safe-area-inset-top));height:44px;padding:0 20px;white-space:nowrap;border-radius:99px;
   display:flex;align-items:center;gap:6px;background:#a8843f;color:#fff;text-decoration:none;font-family:var(--sans);font-size:15px;font-weight:600;box-shadow:0 4px 16px rgba(40,30,15,.3)}
 body.cerrado #comprar{display:none}
 #cinta{position:fixed;z-index:81;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;pointer-events:none;text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.12em;
@@ -238,11 +243,11 @@ body.cerrado #comprar{display:none}
 <button class="flotante" id="musica" hidden aria-label="Pausar o seguir la música">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
 <button class="flotante" id="editar" hidden>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>Editar</button>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>Probá con tus nombres</button>
 
 <div id="hoja" role="dialog" aria-label="Editar invitación">
   <h2>Tu invitación</h2>
-  <p class="ayuda">Elegí el diseño y cambiá cada palabra. Lo que escribís se ve al instante en la invitación.</p>
+  <p class="ayuda">Probá: elegí otro diseño y escribí sus nombres. Lo que escribís se ve al instante en la invitación. Es una muestra: para mandarla a tus invitados, con tus fotos y tu canción, <a href="https://www.invitacionesconamor.online/" style="color:#a8843f;font-weight:600">conseguí la tuya acá 💌</a></p>
   <div class="disenos" id="disenos"></div>
   <div class="campos" id="campos"></div>
   <div class="acciones">
