@@ -38,6 +38,10 @@ button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
 .visto .caja > *:nth-child(4){transition-delay:1.5s}.visto .caja > *:nth-child(5){transition-delay:2s}
 .claro{color:var(--claro);text-shadow:0 .4cqw 2cqw rgba(0,0,0,.55)}
 .oscuro{color:var(--oscuro);text-shadow:0 0 2cqw rgba(255,255,255,.8)}
+.rojo{color:#a3161c;text-shadow:0 0 2cqw #fff,0 0 1cqw #fff}.rojo .eti{color:#2e7d32}
+.rosa{color:#7a3346;text-shadow:0 0 2.5cqw rgba(255,255,255,.95),0 0 1cqw rgba(255,255,255,.8)}.rosa .eti{color:#a8792e}
+.sepia{color:#4a2c12;text-shadow:none}.sepia .eti{color:#8a5a2b}
+.vino{color:#7a0f1c;text-shadow:0 0 1.5cqw rgba(255,255,255,.8)}.vino .eti{color:#9a6f1e}
 .eti{font-family:var(--sans);font-weight:500;letter-spacing:.3em;text-transform:uppercase;font-size:3cqw}
 .claro .eti{color:var(--acento)}.oscuro .eti{color:var(--acento-osc)}
 .script{font-family:var(--script);font-size:12cqw;line-height:1.05;padding:0 2cqw}
@@ -167,7 +171,53 @@ const DIS={
      {img:"n4-04",tipo:"bolas",bolas:[[6,33,24,12,"bola4"],[37,40,26,13,"bola5"],[71,33,24,12,"bola6"]],caja:[5,58,90,8],tono:"oscuro",lema:"¡y mucho más!"},
      {img:"n4-05",tipo:"mensaje",caja:[10,25,80,40],tono:"oscuro"},
      {img:"n4-06",tipo:"despedida",caja:[6,5,88,28],tono:"claro"},
-     {img:"n4-07",tipo:"brindis",caja:[6,4,88,26],tono:"claro"}]}
+     {img:"n4-07",tipo:"brindis",caja:[6,4,88,26],tono:"claro"}]},
+ 2:{nombre:"Invitación muñecos de nieve",tipo:"invitacion",estrellas:["#e53935","#2e7d32","#f4c542"],boton:"#c62828",
+   campos:["para","mensaje","dia","hora","lugar","direccion","traes","whatsapp","firma"],
+   base:{musica:"3",para:"Los abuelos\nLos tíos\nLos primos",mensaje:"¡Se viene la Navidad y la queremos pasar con ustedes! Va a haber risas, juegos, comida rica y mucho cariño. ¡Los esperamos!",
+     dia:"Jueves 24 de diciembre",hora:"21:00 hs",lugar:"Nuestra casa",direccion:"Av. San Martín 1234, Merlo, Buenos Aires",
+     traes:"Cada uno trae algo rico para compartir:\nPan dulce · Bebidas · Postre",whatsapp:"",firma:"Familia Pérez"},
+   pantallas:[
+     {img:"n2-01",tipo:"sobre",caja:[10,8,80,24],tono:"rojo",sello:[49,47,24],tocaPildora:1},
+     {img:"n2-02",tipo:"para",caja:[18,24,64,36],tono:"rojo"},
+     {img:"n2-03",tipo:"mensaje",caja:[22,19,58,42],tono:"rojo",titulo:"¡Feliz Navidad!",fs:4.9},
+     {img:"n2-04",tipo:"datos",caja:[14,17,72,52],tono:"rojo"},
+     {img:"n2-05",tipo:"traes",caja:[14,20,72,46],tono:"rojo"},
+     {img:"n2-06",tipo:"confirmar",caja:[10,10,80,40],tono:"rojo"},
+     {img:"n2-07",tipo:"despedida",caja:[8,8,84,40],tono:"rojo",extra:"¡Felices Fiestas!"}]},
+ 3:{nombre:"Invitación rosa y dorada",tipo:"invitacion",estrellas:["#f7c6d0","#f3d27a","#ffffff"],boton:"#c0697d",
+   campos:["para","mensaje","dia","hora","lugar","direccion","traes","whatsapp","firma"],
+   base:{musica:"4",para:"Mis amigas",mensaje:"Esta Navidad quiero brindar con ustedes por todo lo lindo que compartimos este año. ¡Las espero!",
+     dia:"Sábado 20 de diciembre",hora:"20:30 hs",lugar:"Casa de Sofi",direccion:"Av. San Martín 1234, Merlo, Buenos Aires",
+     traes:"Cada una trae algo rico:\nBudín · Bebidas · Algo dulce",whatsapp:"",firma:"Sofi"},
+   pantallas:[
+     {img:"n3-01",tipo:"sobre",caja:[6,4,88,20],tono:"rosa panel",sello:[34,50,14],tocaPildora:1},
+     {img:"n3-02",tipo:"para",caja:[31,37,44,30],tono:"rosa",rot:2,eti:"Con cariño para",base:9},
+     {img:"n3-03",tipo:"mensaje",caja:[25,42,40,28],tono:"rosa",rot:-5,fs:3.8,titulo:"Feliz Navidad"},
+     {img:"n3-04",tipo:"datos",caja:[10,27,80,40],tono:"rosa"},
+     {img:"n3-05",tipo:"traes",caja:[10,27,80,36],tono:"rosa"},
+     {img:"n3-06",tipo:"confirmar",caja:[4,12,58,46],tono:"rosa panel"},
+     {img:"n3-07",tipo:"despedida",caja:[4,8,58,40],tono:"rosa panel",extra:"¡Felices Fiestas!"}]},
+ 5:{nombre:"Saludo rojo con renos",tipo:"saludo",estrellas:["#ffd76a","#fff3c4","#ffe9a8"],boton:"#a8122a",
+   campos:["para","mensaje","deseo1","deseo2","deseo3","firma"],
+   base:{musica:"2",para:"Abuela Marta\nTío Juan",mensaje:"En esta Navidad queremos decirte gracias por cada abrazo, cada charla y cada momento compartido. ¡Te queremos muchísimo!",
+     deseo1:"Mucha salud",deseo2:"Paz en el corazón",deseo3:"Abrazos de sobra",firma:"Caro, Diego y los chicos"},
+   pantallas:[
+     {img:"n5-01",tipo:"sobre",caja:[10,5,80,16],tono:"claro",sello:[47,50,26]},
+     {img:"n5-02",tipo:"para-medallon",caja:[27,24,46,17],abajo:[8,49,84,16],tono:"vino",base:8.5},
+     {img:"n5-03",tipo:"mensaje",caja:[10,33,80,30],tono:"claro",titulo:"Feliz Navidad"},
+     {img:"n5-04",tipo:"deseos",caja:[25,25,50,22],tono:"claro",lema:"Te deseamos",fs:6.6},
+     {img:"n5-05",tipo:"despedida",caja:[8,34,84,28],tono:"claro",extra:"¡Felices Fiestas!"},
+     {img:"n5-06",tipo:"brindis",caja:[8,68,84,20],tono:"claro"}]},
+ 6:{nombre:"Saludo carta al Polo Norte",tipo:"saludo",estrellas:["#ffffff","#c8fff0","#fff6c8"],boton:"#1f6b5a",
+   campos:["para","mensaje","deseo1","deseo2","deseo3","firma"],
+   base:{musica:"1",para:"Mi familia hermosa",mensaje:"Esta carta viajó desde el Polo Norte para decirte que sos lo más lindo que tengo. Que esta Navidad te llene de magia y de amor.",
+     deseo1:"Mucha felicidad",deseo2:"Sueños cumplidos",deseo3:"Amor todo el año",firma:"Vale"},
+   pantallas:[
+     {img:"n6-01",tipo:"sobre",caja:[6,52,88,13],tono:"claro",sello:[59,38,9]},
+     {img:"n6-02",tipo:"carta",marco:[28,21,44,15],caja:[17,42,50,38],tono:"sepia",base:7.5,fs:4.4},
+     {img:"n6-03",tipo:"deseos",caja:[3,6,66,36],tono:"claro",lema:"Papá Noel ya leyó la carta",fs:8.4},
+     {img:"n6-04",tipo:"despedida",caja:[4,6,64,26],tono:"claro",extra:"¡Feliz Navidad y feliz 2027!"}]}
 };
 const ETIQUETAS={para:"¿Para quién es? (nombres)",mensaje:"Mensaje",deseo1:"Deseo 1",deseo2:"Deseo 2",deseo3:"Deseo 3",dia:"Día",hora:"Hora",
   lugar:"Lugar (nombre)",direccion:"Dirección (para el mapa)",traes:"¿Qué trae cada uno?",whatsapp:"Tu WhatsApp para confirmar (con código de área, solo números)",
@@ -225,24 +275,28 @@ function nombres(base){
 
 /* ---------- armar cada pantalla ---------- */
 function contenido(s){
-  const t=s.tono, st=s.colorTxt?` style="color:${s.colorTxt};text-shadow:none"`:"";
+  const t=s.tono, pc=x=>pos(x)+(s.rot?`;transform:rotate(${s.rot}deg)`:""), st=s.colorTxt?` style="color:${s.colorTxt};text-shadow:none"`:"";
   switch(s.tipo){
-    case "sobre": return `<div class="caja ${t}" style="${pos(s.caja)}"><div class="eti">Una tarjeta para</div>${nombres(12)}</div>`;
-    case "para": return `<div class="caja ${t}" style="${pos(s.caja)}"><div class="eti" style="color:#fff3c4">Con cariño para</div>${nombres(12)}</div>`;
+    case "sobre": return `<div class="caja ${t}" style="${pc(s.caja)}"><div class="eti">Una tarjeta para</div>${nombres(12)}</div>`;
+    case "para": return `<div class="caja ${t}" style="${pc(s.caja)}"><div class="eti"${t.includes("claro")?' style="color:#fff3c4"':""}>${s.eti||"Con cariño para"}</div>${nombres(s.base||12)}</div>`;
     case "para-libro": return `<div class="caja ${t}" style="${pos(s.izq)}"><div class="script chico">¡Feliz</div><div class="script chico">Navidad!</div><div class="linea"></div></div>
       <div class="caja ${t}" style="${pos(s.der)}"><div class="eti">Para</div>${nombres(9)}</div>`;
-    case "mensaje": return `<div class="caja ${t}" style="${pos(s.caja)}"><div class="script chico dorado">Feliz Navidad</div><div class="frase escribe" data-txt="${esc(datos.mensaje)}"></div></div>`;
-    case "deseos": return `<div class="caja ${t}" style="${pos(s.caja)}"><div class="eti">Les deseamos</div><div class="deseo">${esc(datos.deseo1)}</div><div class="deseo">${esc(datos.deseo2)}</div><div class="deseo">${esc(datos.deseo3)}</div></div>`;
+    case "mensaje": return `<div class="caja ${t}" style="${pc(s.caja)}"><div class="script chico dorado">${s.titulo||"Feliz Navidad"}</div><div class="frase escribe"${s.fs?` style="font-size:${s.fs}cqw"`:""} data-txt="${esc(datos.mensaje)}"></div></div>`;
+    case "deseos": return `<div class="caja ${t}" style="${pc(s.caja)}"><div class="eti">${s.lema||"Les deseamos"}</div>${["deseo1","deseo2","deseo3"].map(k=>`<div class="deseo"${s.fs?` style="font-size:${s.fs}cqw"`:""}>${esc(datos[k])}</div>`).join("")}</div>`;
     case "bolas": return s.bolas.map(b=>`<div class="bola" style="${pos(b)}">${esc(datos[b[4]])}</div>`).join("")+
-      `<div class="caja ${t}" style="${pos(s.caja)}"><div class="eti pildora" style="font-size:3.6cqw">${s.lema}</div></div>`;
-    case "datos": return `<div class="caja ${t}" style="${pos(s.caja)}"><div class="eti">Los esperamos</div><div class="dato">${esc(datos.dia)}</div>
+      `<div class="caja ${t}" style="${pc(s.caja)}"><div class="eti pildora" style="font-size:3.6cqw">${s.lema}</div></div>`;
+    case "datos": return `<div class="caja ${t}" style="${pc(s.caja)}"><div class="eti">Los esperamos</div><div class="dato">${esc(datos.dia)}</div>
       <div class="sub">${esc(datos.hora)}</div><div class="linea"></div><div class="dato">${esc(datos.lugar)}</div>
       <a class="boton" href="${mapa(datos.direccion)}" target="_blank" rel="noopener">${MAPA_SVG}Cómo llegar</a></div>`;
-    case "traes": return `<div class="caja ${t}" style="${pos(s.caja)}"><div class="script chico"${st}>¿Qué traés?</div><div class="frase"${st} style="font-size:4.6cqw">${esc(datos.traes)}</div></div>`;
-    case "confirmar": return `<div class="caja ${t}" style="${pos(s.caja)}"><div class="script chico dorado">¿Venís?</div><div class="frase">Confirmanos tu lugar\nen la mesa. ¡No faltes!</div>
+    case "traes": return `<div class="caja ${t}" style="${pc(s.caja)}"><div class="script chico"${st}>¿Qué traés?</div><div class="frase"${st} style="font-size:4.6cqw">${esc(datos.traes)}</div></div>`;
+    case "confirmar": return `<div class="caja ${t}" style="${pc(s.caja)}"><div class="script chico dorado">¿Venís?</div><div class="frase">Confirmanos tu lugar\nen la mesa. ¡No faltes!</div>
       <a class="boton wa" href="${confirmar()}" target="_blank" rel="noopener">${WA_SVG}Confirmar</a></div>`;
-    case "despedida": return `<div class="caja ${t}" style="${pos(s.caja)}"><div class="frase">Con todo nuestro cariño,</div><div class="script">${esc(datos.firma)}</div></div>`;
-    case "brindis": return `<div class="caja ${t}" style="${pos(s.caja)}"><div class="script dorado">¡Feliz Año Nuevo!</div><div class="sub">Que el 2027 nos encuentre juntos</div>
+    case "despedida": return `<div class="caja ${t}" style="${pc(s.caja)}"><div class="frase">Con todo nuestro cariño,</div><div class="script">${esc(datos.firma)}</div>${s.extra?`<div class="script chico dorado">${s.extra}</div>`:""}</div>`;
+    case "para-medallon": return `<div class="caja ${t}" style="${pc(s.caja)}"><div class="eti">Para</div>${nombres(s.base||9)}</div>
+      <div class="caja claro" style="${pos(s.abajo)}"><div class="script dorado">¡Feliz Navidad!</div></div>`;
+    case "carta": return `<div class="caja ${t}" style="${pos(s.marco)}"><div class="eti">Para</div>${nombres(s.base||8)}</div>
+      <div class="caja ${t}" style="${pc(s.caja)}"><div class="frase escribe"${s.fs?` style="font-size:${s.fs}cqw"`:""} data-txt="${esc(datos.mensaje)}"></div></div>`;
+    case "brindis": return `<div class="caja ${t}" style="${pc(s.caja)}"><div class="script dorado">¡Feliz Año Nuevo!</div><div class="sub">Que el 2027 nos encuentre juntos</div>
       ${D.tipo==="invitacion"?`<div class="frase" style="font-size:4.6cqw">Con cariño, ${esc(datos.firma)}</div>`:""}</div>`;
   }
   return "";
@@ -253,7 +307,7 @@ function armar(){
   main.innerHTML=D.pantallas.map((s,i)=>{
     if(solo&&solo!==i+1) return "";
     const sello=s.sello&&!solo?`<div class="sello" style="left:${s.sello[0]-s.sello[2]/2}%;top:${s.sello[1]-s.sello[2]*768/1376/2}%;width:${s.sello[2]}%;aspect-ratio:1"></div>`:"";
-    const toca=s.tipo==="sobre"?`<div class="toca ${s.tono}">✨ Tocá para abrir ✨</div>`:"";
+    const toca=s.tipo==="sobre"?`<div class="toca ${s.tono}">${s.tocaPildora?'<span class="pildora" style="display:inline-block">✨ Tocá para abrir ✨</span>':"✨ Tocá para abrir ✨"}</div>`:"";
     return `<section class="lienzo${s.tipo==="sobre"?"":" hoja"}"${s.tipo==="sobre"?' id="portada"':""}><img class="fondo" src="img/${s.img}.webp" alt="">${contenido(s)}${sello}${toca}</section>`;
   }).join("");
   if(MODO_VISTA){document.body.classList.add("vista");document.body.classList.remove("cerrado");main.querySelectorAll(".lienzo").forEach(l=>l.classList.add("visto"));
