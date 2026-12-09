@@ -236,7 +236,8 @@ function decodificar(t){try{return JSON.parse(decodeURIComponent(escape(atob(t.r
 function codificar(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 let NUM=1,D=DIS[1],datos={},RECIBIDA=null;
 async function cargar(){
-  let num=+(HASH.get("d")||P.get("d")||1);
+  const FIJO=+(window.FIJO||0); /* en la carpeta de cada diseño vendido, el diseño queda fijo */
+  let num=+(FIJO||HASH.get("d")||P.get("d")||1);
   const cod=HASH.get("t");
   if(cod&&/^[A-Za-z0-9_-]{6,60}$/.test(cod)){
     const aviso=document.getElementById("cargando"); aviso.classList.add("si");
@@ -248,6 +249,7 @@ async function cargar(){
     if(!RECIBIDA){aviso.textContent="No pudimos abrir la tarjeta. Revisá tu conexión a internet y volvé a tocar el link 🎄";return false}
     aviso.classList.remove("si");
   } else if(HASH.get("c")) RECIBIDA=decodificar(HASH.get("c"));
+  if(FIJO) num=FIJO;
   NUM=DIS[num]?num:1; D=DIS[NUM];
   datos=Object.assign({},D.base,RECIBIDA||{});
   if(!RECIBIDA && !MODO_VISTA) document.body.classList.add("creadora");
