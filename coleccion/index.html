@@ -264,6 +264,8 @@ body.cerrado #comprar{display:none}
 <div id="cinta">Muestra · nombres de ejemplo</div>
 <a id="comprar" href="https://www.invitacionesconamor.online/">Quiero la mía 💌</a>
 <script>document.getElementById("marca").innerHTML="<span>MUESTRA</span>".repeat(40);</script>
+<script>/* si viene de Sucuchito (?de=sucuchito), los botones de compra llevan a esa tienda */
+if(new URLSearchParams(location.search).get("de")==="sucuchito") document.querySelectorAll('a[href^="https://www.invitacionesconamor.online"]').forEach(a=>a.href="https://sucuchito.app/tarjetas-digitales");</script>
 <div id="verfoto" hidden><img alt="Foto de los novios"><span>Tocá para cerrar</span></div>
 <audio id="audio" loop preload="auto" src="musica1.mp3"></audio>
 
